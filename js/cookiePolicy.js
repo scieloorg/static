@@ -1,3 +1,4 @@
+/*! SciELO Cookie Policy v1.0.0 */
 /*
 
 Warning:
@@ -8,414 +9,351 @@ This script should preferably be included at the bottom of the page, before the 
 "use strict";
 
 var cookiePolicy = {
-	
-	isActive: true,
-	
-	// Text Appearance
-	bgColor: "#1f1f1f",
-	textColor: "#ffffff",
 
-	// Links in languages
-	lnkPt: "https://www.scielo.org/pt/sobre-o-scielo/politica-de-privacidade/",
-	lnkEn: "https://www.scielo.org/en/about-scielo/privacy-policy/",
-	lnkEs: "https://www.scielo.org/es/sobre-el-scielo/politica-de-privacidad/",
-	
-	// Message in languages
-	msgPt: "Este site usa cookies para garantir que você obtenha uma melhor experiência de navegação. Leia nossa ",
-	msgEn: "This site uses cookies to ensure you get a better browsing experience. Read our ",
-	msgEs: "Este sitio utiliza cookies para garantizar una mejor experiencia de navegación. Lea nuestra ",
+    version: "1.0.0",
 
-	
-	setCookie: function (cname, cvalue, exdays){
-		var d = new Date();
+    isActive: true,
 
-		d.setTime(d.getTime() + (exdays*24*60*60*1000));
-		var expires = "expires="+ d.toUTCString();
-		
-		document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
-	},
-	getCookie: function (cname) {
-		var name = cname + "=";
-		var decodedCookie = decodeURIComponent(document.cookie);
-		var ca = decodedCookie.split(';');
-		
-		for(var i = 0; i <ca.length; i++) {
-			
-			var c = ca[i];
-			
-			while (c.charAt(0) == ' ') {
-				c = c.substring(1);
-			}
+    // Text Appearance
+    bgColor: "#1f1f1f",
+    textColor: "#ffffff",
 
-			if (c.indexOf(name) == 0) {
-				return c.substring(name.length, c.length);
-			}
-		}
-		return "";
-	},
-	checkLanguageAtUrl: function (){
+    // Links in languages
+    lnkPt: "https://www.scielo.org/pt/sobre-o-scielo/politica-de-privacidade/",
+    lnkEn: "https://www.scielo.org/en/about-scielo/privacy-policy/",
+    lnkEs: "https://www.scielo.org/es/sobre-el-scielo/politica-de-privacidad/",
 
-		var url 		= window.location.href,
-			urlPart		= url.split("/"),
-			langParam 	= "",
-			splitParam	= url.split("?"),
-			justParams	= "",
-			theParam	= "",
-			langParam 	= "",
-			validParam =  ["pt", "pt-br", "en", "es"];
-
-	
-		if (urlPart[2] == "preprints.scielo.org"){
-			return false;
-		}
-
-		// check if is in blog, because blog without param is pt-br
-		
-		if (urlPart[2] == "blog.scielo.org"){
-
-			if(!validParam.includes(urlPart[3])){
-				return "pt-br";
-			}
-			
-		}
-
-		if (splitParam.length > 1){
-			justParams = splitParam[1].split("&");
-
-			for (var i = 0; i < justParams.length; i++) {
-
-				theParam = justParams[i].split("=");
-				
-				if(theParam[0] == "lang" || theParam[0] == "language" || theParam[0] == "lng"){
-					langParam = theParam[1]; 
-				}
-			}
-		}
-
-		if (langParam == ""){
-			
-			if(urlPart[3]){
-				urlPart[3] = urlPart[3].replace("_","-").toLowerCase();
-
-				// Check language in the case of scielo.org/pt, where the language comes right after the first slash
-				if(validParam.includes(urlPart[3])){
-					langParam = urlPart[3];
-				}
-			}
-			if (urlPart[4]){
-				urlPart[4] = urlPart[4].replace("_","-").toLowerCase();	
-
-				// Check language in the case of http://eventos.scielo.org/brazil-chinameeting/pt, where the language comes right after the second slash
-				if(validParam.includes(urlPart[4])){
-					langParam = urlPart[4]; 
-				}
-			}
-			
-		}
-
-		if (langParam != ""){
-			return langParam;
-		}else{
-			return false;
-		}
-	},
-
-	// check if is in preprint.scielo.org
-	checkLanguageAtHtmlLang: function (){
-
-		var element = document.documentElement;
-
-		if (element.hasAttribute("lang")) {
-			return element.getAttribute('lang');
-		}else{
-			return false;
-		}		
-	},
-
-	// hasScriptParam
-	hasParam: function () {
-		var thisScript 	= document.currentScript.src,
-			splitScript = thisScript.split("?");
-
-		if(splitScript.length > 1){
-			return true;
-		}else{
-			return false;
-		}
-	},
-	// checkScriptParam
-	checkLanguageAtParam: function (){
-
-		if(cookiePolicy.hasParam()){
-
-			var thisScript 	= document.currentScript.src,
-				splitParam	= thisScript.split("?"),
-				justParams	= splitParam[1],
-				langParam 	= "",
-				theParam	= "";
-
-			// Check if there is more than one parameter
-			if (justParams.split("&").length > 1){
-
-				//console.log(justParams.split("&"));
-
-				justParams 	= justParams.split("&");
-				nParams		= justParams.length;
-
-				/*
-				console.log("temos mais de um parametro aqui. Veja: " + justParams + "\n");
-				console.log("O total de parâmetros é: " + justParams.length + "\n");
-				console.log("Os parâmetros são os seguintes: \n")
-				*/
-
-				for (var i = 0; i < nParams; i++) {
-				   
-					theParam = justParams[i].split("=");
-						 	
-				   	
-					if(theParam[0] == "lang" || theParam[0] == "language"){
-						langParam = theParam[1]; 
-					}
-				   	// console.log(justParams[i]);
-				}
-				
-			}else{
-
-				theParam = justParams.split("=");
-				
-				if(theParam[0] == "lang" || theParam[0] == "language"){
-					langParam = theParam[1]; 
-				}
-				
-			}
-		}
-
-		if (langParam != ""){
-			return langParam;
-		}else{
-			return false;
-		}
-	},
-	checkCookie: function (cname){
-		var cookieName = cookiePolicy.getCookie(cname);
-		
-		// If there is no cookie accepting cookie policies, set it.
-		if (!(cookieName != "" && cookieName != null)) {
+    // Message in languages
+    msgPt: "Este site usa cookies para garantir que você obtenha uma melhor experiência de navegação. Leia nossa ",
+    msgEn: "This site uses cookies to ensure you get a better browsing experience. Read our ",
+    msgEs: "Este sitio utiliza cookies para garantizar una mejor experiencia de navegación. Lea nuestra ",
 
 
-			// Look for parameter in url
-			if(cookiePolicy.checkLanguageAtUrl()){
+    setCookie: function (cname, cvalue, exdays){
+        var d = new Date();
 
-				cookiePolicy.createElementCookieBar(cookiePolicy.checkLanguageAtUrl());
+        d.setTime(d.getTime() + (exdays*24*60*60*1000));
+        var expires = "expires="+ d.toUTCString();
 
-			// Else, look for parameter in script call
-			}else if(cookiePolicy.checkLanguageAtParam()){
+        document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+    },
+    getCookie: function (cname) {
+        var name = cname + "=";
+        var decodedCookie = document.cookie;
+        var ca = decodedCookie.split(';');
 
-				cookiePolicy.createElementCookieBar(cookiePolicy.checkLanguageAtParam());
+        for(var i = 0; i <ca.length; i++) {
 
-			// Else, look for "language" cookie
-			}else if(cookiePolicy.getCookie("language")){
-				
-				cookiePolicy.createElementCookieBar(cookiePolicy.getCookie("language"));
-			
-			// Else, look for "lang" cookie
-			}else if(cookiePolicy.getCookie("lang")){
-			
-				cookiePolicy.createElementCookieBar(cookiePolicy.getCookie("lang"));
-			
-			// Else, verify if is lang attribute on html tag. Only in preprints
-			}else if(cookiePolicy.checkLanguageAtHtmlLang()){
+            var c = ca[i];
 
-				cookiePolicy.createElementCookieBar(cookiePolicy.checkLanguageAtHtmlLang());
+            while (c.charAt(0) == ' ') {
+                c = c.substring(1);
+            }
 
-			// Else, look for browser language
-			}else{
-				var userLang = navigator.language || navigator.userLanguage; 
+            if (c.indexOf(name) == 0) {
+                try { return decodeURIComponent(c.substring(name.length)); }
+                    catch (error) { return c.substring(name.length); }
+            }
+        }
+        return "";
+    },
+    languageParam: function (url) {
+        var params = new URL(url, window.location.href).searchParams;
+        return params.get("ilang") || params.get("lang") ||
+            params.get("language") || params.get("lng") || false;
+    },
+    checkLanguageAtUrl: function () {
+        var url = new URL(window.location.href);
+        var parameter = cookiePolicy.languageParam(url.href);
+        if (parameter) return parameter;
+        if (url.hostname === "preprints.scielo.org") return false;
+        var parts = url.pathname.split("/");
+        for (var i = 1; i <= 2; i++) {
+            if (/^(pt(?:[-_]br)?|en|es)$/i.test(parts[i] || "")) return parts[i];
+        }
+        return url.hostname === "blog.scielo.org" ? "pt-br" : false;
+    },
+    checkLanguageAtHtmlLang: function () {
+        return document.documentElement.getAttribute("lang") || false;
+    },
+    hasParam: function () {
+        return !!(document.currentScript && document.currentScript.src.indexOf("?") !== -1);
+    },
+    checkLanguageAtParam: function () {
+        return document.currentScript && document.currentScript.src ?
+            cookiePolicy.languageParam(document.currentScript.src) : false;
+    },
+    checkCookie: function (cname){
+        var cookieName = cookiePolicy.getCookie(cname);
 
-				if (userLang != "" && userLang != null) {
-					cookiePolicy.createElementCookieBar(userLang);
-					
-				/*
-				 If there is no: 
-					
-					- language in URL
-					- language in script call parameter
-					- cookie language
-					- cookie lang
-					- browser language
-					- lang attribute on html tag
-				*/
-				}else{
-					cookiePolicy.createElementCookieBar("en");
-				}
-			}
-		}
-	},
-	clearCookie: function (cname){
-		cookiePolicy.setCookie(cname, "no", -365);
-	},
-	checkIfIsArticle: function (){
+        // If there is no cookie accepting cookie policies, set it.
+        if (!(cookieName != "" && cookieName != null)) {
 
-		var cookieBar = document.querySelector(".alert-cookie-notification"),
-			floatingMenu = document.querySelector(".floatingMenu"),
-			floatingMenuItem = document.querySelectorAll(".floatingMenuItem"),
-			floatingMenuMobile = document.querySelector(".floatingMenuMobile");
 
-		if(floatingMenu){
+            // Look for parameter in url
+            if(cookiePolicy.checkLanguageAtUrl()){
 
-			if(cookieBar.style.display != "none"){
-			    
-		    	// Add class to move up floating buttons
-		    	floatingMenu.classList.add("isCookiebarActive");
+                cookiePolicy.createElementCookieBar(cookiePolicy.checkLanguageAtUrl());
 
-		    	if(floatingMenuMobile){
-		    		floatingMenuMobile.classList.add("isCookiebarActive");
-		    	}
-		    	if(floatingMenuItem){
-		    		for (var i = 0; i < floatingMenuItem.length; ++i) {
-					  floatingMenuItem[i].classList.add("isCookiebarActive");
-					}
-		    	}
-			    
-			}else{
+            // Else, look for parameter in script call
+            }else if(cookiePolicy.checkLanguageAtParam()){
 
-				//Remove class to move up floating buttons
-		    	floatingMenu.classList.remove("isCookiebarActive");
-		    	
-		    	if(floatingMenuMobile){
-		    		floatingMenuMobile.classList.remove("isCookiebarActive");
-		    	}
-		    	if(floatingMenuItem){
-		    		for (var i = 0; i < floatingMenuItem.length; ++i) {
-					  floatingMenuItem[i].classList.remove("isCookiebarActive");
-					}
-		    	}
-			}
-		}
-	},
-	createElementCookieBar: function (lang){
+                cookiePolicy.createElementCookieBar(cookiePolicy.checkLanguageAtParam());
 
-		var lang = (/^[\w_-]{2,5}$/.exec(lang) ? /[\w_-]{2,5}/.exec(lang)[0].toLowerCase().replace("_", "-") : undefined);
-        
-        if (lang == undefined) {
-            console.group("SciELO Cookie Banner")
-            console.error("Cannot detect the correct language to show the cookie banner. The selected code language does not exists, please verify https://developer.chrome.com/webstore/i18n table or https://tools.ietf.org/html/rfc5646 RFC.")
-            console.log("Using English as fallback language.")
-            console.groupEnd()
-            lang = "en";
+            // Else, look for "language" cookie
+            }else if(cookiePolicy.getCookie("language")){
+
+                cookiePolicy.createElementCookieBar(cookiePolicy.getCookie("language"));
+
+            // Else, look for "lang" cookie
+            }else if(cookiePolicy.getCookie("lang")){
+
+                cookiePolicy.createElementCookieBar(cookiePolicy.getCookie("lang"));
+
+            // Else, verify if is lang attribute on html tag. Only in preprints
+            }else if(cookiePolicy.checkLanguageAtHtmlLang()){
+
+                cookiePolicy.createElementCookieBar(cookiePolicy.checkLanguageAtHtmlLang());
+
+            // Else, look for browser language
+            }else{
+                var userLang = navigator.language || navigator.userLanguage;
+
+                if (userLang != "" && userLang != null) {
+                    cookiePolicy.createElementCookieBar(userLang);
+
+                /*
+                 If there is no:
+
+                    - language in URL
+                    - language in script call parameter
+                    - cookie language
+                    - cookie lang
+                    - browser language
+                    - lang attribute on html tag
+                */
+                }else{
+                    cookiePolicy.createElementCookieBar("en");
+                }
+            }
+        }
+    },
+    clearCookie: function (cname){
+        cookiePolicy.setCookie(cname, "no", -365);
+    },
+    checkIfIsArticle: function () {
+        var bar = document.querySelector(".alert-cookie-notification");
+        var active = !!(bar && !bar.hidden && bar.style.display !== "none");
+        Array.prototype.forEach.call(document.querySelectorAll(
+            ".floatingMenu,.floatingMenuMobile,.floatingMenuItem"
+        ), function (item) {
+            if (item.classList.contains("isCookiebarActive") !== active) {
+                item.classList.toggle("isCookiebarActive", active);
+            }
+        });
+    },
+    createElementCookieBar: function (lang) {
+        if (document.querySelector(".alert-cookie-notification")) return;
+        lang = String(lang || "en").toLowerCase().replace(/_/g, "-").split("-")[0];
+        if (lang !== "pt" && lang !== "es") lang = "en";
+        var texts = {
+            pt: { label: "Aviso de cookies", policy: "Política de Privacidade", newTab: "abre em nova aba" },
+            en: { label: "Cookie notice", policy: "Privacy Policy", newTab: "opens in a new tab" },
+            es: { label: "Aviso de cookies", policy: "Política de Privacidad", newTab: "se abre en una pestaña nueva" }
+        }[lang];
+        var div = document.createElement("div");
+        div.className = "alert-cookie-notification";
+        div.setAttribute("role", "region");
+        div.setAttribute("aria-label", texts.label);
+        div.setAttribute("lang", lang);
+        div.style.cssText = "position:fixed;bottom:0;left:0;width:100%;box-sizing:border-box;" +
+            "text-align:center;padding:13px 10px;z-index:1000;" +
+            "font-family:var(--scielo-font-sans-serif,\"Noto Sans\",sans-serif);" +
+            "font-weight:400;font-size:1rem;line-height:1.6;letter-spacing:.1px;overflow-wrap:anywhere;" +
+            "max-height:50vh;overflow-y:auto;";
+        div.style.backgroundColor = cookiePolicy.bgColor;
+        div.style.color = cookiePolicy.textColor;
+        div.appendChild(document.createTextNode(lang === "pt" ? cookiePolicy.msgPt :
+            lang === "es" ? cookiePolicy.msgEs : cookiePolicy.msgEn));
+
+        var policy = document.createElement("a");
+        policy.textContent = texts.policy;
+        policy.href = lang === "pt" ? cookiePolicy.lnkPt : lang === "es" ? cookiePolicy.lnkEs : cookiePolicy.lnkEn;
+        policy.target = "_blank";
+        policy.rel = "noopener noreferrer";
+        policy.setAttribute("aria-label", texts.policy + " (" + texts.newTab + ")");
+        policy.style.color = cookiePolicy.textColor;
+        policy.style.textDecoration = "underline";
+        div.appendChild(policy);
+        div.appendChild(document.createTextNode("."));
+
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn btn-secondary";
+        button.textContent = "OK";
+        // Only component spacing is shared; colors and states come from the DS or fallback.
+        button.style.margin = "5px 5px 5px 15px";
+        div.appendChild(button);
+
+        var style = document.createElement("style");
+        var fallback = '.alert-cookie-notification[data-cookie-style="fallback"] .btn';
+        var darkFallback = '.alert-cookie-notification[data-cookie-style="fallback"][data-cookie-theme="dark"] .btn';
+        style.textContent = fallback + '{box-sizing:border-box;position:relative;display:inline-block;' +
+            'font-family:inherit;font-size:1rem;font-weight:400;letter-spacing:.1px;white-space:nowrap;' +
+            'text-align:center;vertical-align:middle;cursor:pointer;overflow:hidden;text-overflow:ellipsis;' +
+            'height:2.5rem;line-height:1.25rem;padding:.625rem 1rem;border:1px solid #ccc;' +
+            'border-radius:.25rem;color:#333;background:#fff;text-decoration:none;' +
+            'background-position:center;transition:all .8s;}' +
+            fallback + ':hover{background:#d9d9d9 radial-gradient(circle,transparent 1%,#d9d9d9 1%) center/15000%;}' +
+            fallback + ':active{background-color:#808080;background-size:100%;transition:background 0s;}' +
+            darkFallback + '{background-color:#c4c4c4;border-color:rgba(255,255,255,.3);}' +
+            darkFallback + ':hover{background:#dcdcdc radial-gradient(circle,transparent 1%,#dcdcdc 1%) center/15000%;}' +
+            darkFallback + ':active{background-color:#f9f9f9;background-size:100%;transition:background 0s;}' +
+            '.alert-cookie-notification a:focus,.alert-cookie-notification button:focus' +
+            '{outline:3px solid #fff!important;outline-offset:2px!important;box-shadow:0 0 0 6px #1f1f1f!important}' +
+            '@media(prefers-reduced-motion:reduce){' + fallback + '{transition:none;}}' +
+            '@media(forced-colors:active){.alert-cookie-notification a:focus,.alert-cookie-notification button:focus' +
+            '{outline-color:Highlight!important;box-shadow:none!important}}';
+        document.head.appendChild(style);
+
+        var root = document.documentElement;
+        var body = document.body;
+        var originalPadding = body.style.paddingBottom;
+        var originalScrollPadding = root.style.scrollPaddingBottom;
+        var basePadding = parseFloat(getComputedStyle(body).paddingBottom) || 0;
+        var baseScrollPadding = parseFloat(getComputedStyle(root).scrollPaddingBottom) || 0;
+        var lastFocus = null;
+        var focusSuspended = false;
+        var accepted = false;
+        var frame = null;
+        var resizeObserver;
+        var mutationObserver;
+        var headObserver;
+        var fontStylesheet;
+        var colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function updateDesignSystem() {
+            // Bootstrap alone does not define this SciELO-specific token.
+            var hasDS = !!getComputedStyle(root).getPropertyValue("--scielo-font-sans-serif").trim();
+            var mode = hasDS ? "design-system" : "fallback";
+            if (div.getAttribute("data-cookie-style") !== mode) div.setAttribute("data-cookie-style", mode);
+            var themedAncestor = div.closest(".scielo__theme--dark,.scielo__theme--light");
+            var dark = themedAncestor ? themedAncestor.classList.contains("scielo__theme--dark") : colorScheme.matches;
+            var theme = dark ? "dark" : "light";
+            if (div.getAttribute("data-cookie-theme") !== theme) div.setAttribute("data-cookie-theme", theme);
+            if (!hasDS && !fontStylesheet) {
+                // Match the DS typeface even on sites that do not load its stylesheet.
+                fontStylesheet = document.createElement("link");
+                fontStylesheet.rel = "stylesheet";
+                fontStylesheet.href = "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400&display=swap";
+                document.head.appendChild(fontStylesheet);
+            }
         }
 
-		// Create container element
-	    var div = document.createElement('div');
-	    div.setAttribute('class', 'alert-cookie-notification');
-	    
-	    // Choose content by language
-        if (lang.indexOf("pt") == 0) {
-            div.innerHTML = cookiePolicy.msgPt;
-        } else if (lang.indexOf("es") == 0) {
-            div.innerHTML = cookiePolicy.msgEs;
-        } else {
-            div.innerHTML = cookiePolicy.msgEn;
+        function modalIsOpen() {
+            if (body.classList.contains("modal-open")) return true;
+            return Array.prototype.some.call(document.querySelectorAll(
+                '.modal.show,.modal.in,dialog[open],[role="dialog"][aria-modal="true"],[role="alertdialog"][aria-modal="true"]'
+            ), function (modal) {
+                return modal.getAttribute("aria-hidden") !== "true" &&
+                    modal.getClientRects().length && getComputedStyle(modal).visibility !== "hidden";
+            });
         }
-	    
-	    // Add CSS Styles to element
-	    div.style.backgroundColor = cookiePolicy.bgColor;
-	    div.style.fontFamily = "Helvetica, Sans-Serif";
-	    div.style.fontWeight = 100;
-	    div.style.color = cookiePolicy.textColor;
-	    div.style.fontSize = "16px";
-	    div.style.display = "block";
-	    div.style.position = "fixed";
-		div.style.bottom = "0px";
-	    div.style.width = "100%";
-	    div.style.textAlign = "center";
-	    div.style.padding = "13px 10px";
-	    div.style.zIndex = "99999";
+        function ensureFocusVisible() {
+            var active = document.activeElement;
+            if (div.hidden || !active || div.contains(active) || active === body || active === root) return;
+            var rect = active.getBoundingClientRect();
+            var limit = div.getBoundingClientRect().top - 8;
+            if (rect.bottom > limit) {
+                window.scrollBy({ top: Math.min(rect.bottom - limit, rect.top - 8), behavior: "instant" });
+                rect = active.getBoundingClientRect();
+                // Fixed controls cannot move with document scrolling. Suspend the notice
+                // while such a control is focused rather than covering it.
+                if (rect.bottom > limit) {
+                    focusSuspended = true;
+                    div.hidden = true;
+                    div.style.display = "none";
+                    body.style.paddingBottom = originalPadding;
+                    root.style.scrollPaddingBottom = originalScrollPadding;
+                    cookiePolicy.checkIfIsArticle();
+                }
+            }
+        }
+        function updateLayout() {
+            frame = null;
+            if (accepted) return;
+            updateDesignSystem();
+            var hidden = modalIsOpen() || focusSuspended;
+            div.hidden = hidden;
+            // Inline display prevents external alert styles from overriding the hidden attribute.
+            div.style.display = hidden ? "none" : "block";
+            var height = hidden ? 0 : Math.ceil(div.getBoundingClientRect().height);
+            body.style.paddingBottom = height ? (basePadding + height) + "px" : originalPadding;
+            root.style.scrollPaddingBottom = height ? (baseScrollPadding + height + 8) + "px" : originalScrollPadding;
+            cookiePolicy.checkIfIsArticle();
+            ensureFocusVisible();
+        }
+        function scheduleLayout() {
+            if (!accepted && frame === null) frame = window.requestAnimationFrame(updateLayout);
+        }
+        function onFocus(event) {
+            focusSuspended = false;
+            if (!div.contains(event.target)) lastFocus = event.target;
+            scheduleLayout();
+        }
+        button.addEventListener("click", function () {
+            cookiePolicy.setCookie("cookie-policy-accepted", "yes", 365);
+            var restoreFocus = div.contains(document.activeElement);
+            accepted = true;
+            div.hidden = true;
+            div.style.display = "none";
+            body.style.paddingBottom = originalPadding;
+            root.style.scrollPaddingBottom = originalScrollPadding;
+            if (frame !== null) window.cancelAnimationFrame(frame);
+            if (resizeObserver) resizeObserver.disconnect();
+            mutationObserver.disconnect();
+            headObserver.disconnect();
+            document.removeEventListener("load", scheduleLayout, true);
+            if (colorScheme.removeEventListener) colorScheme.removeEventListener("change", scheduleLayout);
+            window.removeEventListener("resize", scheduleLayout);
+            document.removeEventListener("focusin", onFocus);
+            cookiePolicy.checkIfIsArticle();
+            if (restoreFocus) {
+                var destination = lastFocus && document.contains(lastFocus) && lastFocus.getClientRects().length ?
+                    lastFocus : document.querySelector('main,[role="main"],h1') || body;
+                var oldTabindex = destination.getAttribute("tabindex");
+                if (destination.tabIndex < 0) destination.setAttribute("tabindex", "-1");
+                destination.focus({ preventScroll: true });
+                if (oldTabindex === null) destination.removeAttribute("tabindex");
+                else destination.setAttribute("tabindex", oldTabindex);
+            }
+        });
+        document.body.appendChild(div);
+        document.addEventListener("focusin", onFocus);
+        window.addEventListener("resize", scheduleLayout);
+        mutationObserver = new MutationObserver(scheduleLayout);
+        mutationObserver.observe(body, { subtree: true, childList: true, attributes: true,
+            attributeFilter: ["class", "aria-hidden", "aria-modal", "open"] });
+        headObserver = new MutationObserver(scheduleLayout);
+        headObserver.observe(document.head, { subtree: true, childList: true, characterData: true });
+        document.addEventListener("load", scheduleLayout, true);
+        if (colorScheme.addEventListener) colorScheme.addEventListener("change", scheduleLayout);
+        if (window.ResizeObserver) {
+            resizeObserver = new ResizeObserver(scheduleLayout);
+            resizeObserver.observe(div);
+        }
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleLayout);
+        updateLayout();
+    },
+    Init: function (){
 
-	    // Create button
-	    var link = document.createElement('a');
-	    link.setAttribute('class', 'btn');
-	    link.innerHTML = "OK";
-
-	    // Add CSS Styles to element
-	    link.style.margin = "5px";
-	    link.style.backgroundColor = "white";
-	    link.style.color = "black";
-	    link.style.borderRadius = 0;
-	    link.style.border = "1px solid black";
-	    link.style.fontWeight = 400;
-	    link.style.lineHeight = "20px";
-	    link.style.padding = "6px 16px";
-	    link.style.cursor = "pointer";
-	    link.style.marginLeft = "15px";
-		link.style.borderRadius = "4px";
-
-	    link.addEventListener("click", function() {
-	  		cookiePolicy.setCookie("cookie-policy-accepted", "yes", 365);
-	  		this.parentNode.style.display = "none";
-
-	  		// Check if is Article to move floating buttons
-	    	cookiePolicy.checkIfIsArticle();
-		});
-
-
-	    // Create link Privacy Policy
-	    var linkPp = document.createElement('a');
-	    linkPp.style.cursor = "pointer";
-	    linkPp.style.color = "#fff";
-	    linkPp.style.textDecoration = "underline";
-
-
-		// Choose content by language
-        if (lang.indexOf("pt") == 0 || lang.indexOf("pt-br") == 0) {
-            
-            linkPp.innerHTML = "Política de Privacidade";
-			linkPp.href = cookiePolicy.lnkPt;
-
-        } else if (lang.indexOf("es") == 0) {
-
-            linkPp.innerHTML = "Política de Privacidad";
-			linkPp.href = cookiePolicy.lnkEs;
-        
-        } else {
-
-			linkPp.innerHTML = "Privacy Policy";
-			linkPp.href = cookiePolicy.lnkEn;
-
+        if(cookiePolicy.isActive){
+            cookiePolicy.checkCookie("cookie-policy-accepted");
+        }else{
+            cookiePolicy.clearCookie("cookie-policy-accepted");
         }
 
-		// set link to open in new window
-		linkPp.setAttribute('target', '_blank');
-
-        // append Privacy Policy link
-	    div.appendChild(linkPp);
-
-		// append Text "." outside the link
-	    div.innerHTML += ".";
-
-	    // append Ok Button
-	    div.appendChild(link);
-
-	    // Remove padding left and padding right from body
-	    document.body.style.paddingLeft = 0;
-	    document.body.style.paddingRight = 0;
-
-	    // Append element to body
-	    document.body.appendChild(div);
-
-	    // Check if is Article to move floating buttons
-	    cookiePolicy.checkIfIsArticle();
-	 
-	},
-	Init: function (){
-
-		if(cookiePolicy.isActive){
-			cookiePolicy.checkCookie("cookie-policy-accepted");	
-		}else{
-			cookiePolicy.clearCookie("cookie-policy-accepted");
-		}
-		
-	}		
+    }
 }
 
 cookiePolicy.Init();
